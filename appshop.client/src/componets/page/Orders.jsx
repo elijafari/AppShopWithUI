@@ -49,14 +49,14 @@ export class Orders extends React.Component {
   getOrders(e) {
     let token = localStorage.getItem("token");
     let user = parseJwt(token);
-    let statuesId=7;
-if(e!=null)
-  if(e.value!=null)
-    statuesId=parseInt(e.value);
+    let statuesId = this.state.statuesId;
+    if (e != null)
+      if (e.value != null)
+        statuesId = parseInt(e.value);
 
-let isDaily=statuesId==100;
+    let isDaily = statuesId == 100;
 
-    api.post("/orderBuy/GetAll", { statuesId ,isDaily})
+    api.post("/orderBuy/GetAll", { statuesId, isDaily })
       .then(res => {
         this.setState({ loading: false });
         if (res.status === 200) {
@@ -91,6 +91,24 @@ let isDaily=statuesId==100;
         if (res.status === 200) {
           this.getOrders();
           this.closeModal();
+        } else {
+          ErrorHanding(NotificationManager, res.data.message);
+        }
+      })
+      .catch((error) => {
+        ErrorHanding(NotificationManager, error);
+        this.setState({ loading: false });
+      })
+  }
+  sendSms(e) {
+    this.setState({ loading: true });
+    var data = { id: e.id, }
+    api.post("/orderBuy/SendSmsWaitingPay", data)
+      .then(res => {
+        this.setState({ loading: false });
+        if (res.status === 200) {
+          NotificationManager.success("ارسال شد", "پیام");
+          this.getOrders();
         } else {
           ErrorHanding(NotificationManager, res.data.message);
         }
@@ -149,11 +167,7 @@ let isDaily=statuesId==100;
   paymant(e) {
     SentDataToZarinpal(e.id);
   }
-  render() {
-    if (this.state.loading) {
-      return <Loading />
-    }
-
+  render() {   
     return (
 
       <div dir="rtl" className="container mt-4 fontApp">
@@ -171,11 +185,12 @@ let isDaily=statuesId==100;
             name="statuesId"
             title="وضعیت سفارش"
             data={this.state.statuesList}
-            onChange={(e)=>this.getOrders(e)}
+            onChange={(e) => this.getOrders(e)}
             className="col-md-4 col-sm-12"
-          />       
+          />
         </div>)}
-        {this.state.orders.length === 0 ? (
+         {this.state.loading ? <Loading />
+         : this.state.orders.length === 0 ? (
           <div className="alert alert-warning text-center">
             هیچ سفارشی یافت نشد.
           </div>
@@ -199,6 +214,7 @@ let isDaily=statuesId==100;
                     {this.state.isAdmin && <th>شناسه تراکنش پرداخت</th>}
                     <th>وضعیت</th>
                     {this.state.isAdmin && <th>شماره فاکتور</th>}
+                    {this.state.isAdmin && this.state.statuesId == 8 && <th>تعداد پیامک ارسالی جهت پرداخت</th>}
                     <th>عملیات</th>
                   </tr>
                 </thead>
@@ -219,6 +235,8 @@ let isDaily=statuesId==100;
                       {this.state.isAdmin && <td data-label="شناسه تراکنش پرداخت">{toPersianDigits1(order.paymentCode)}</td>}
                       <td data-label="وضعیت" className={order.statues == 6 ? "text-danger" : ""}>{toPersianDigits1(order.strStatues)}</td>
                       {this.state.isAdmin && <td data-label="شماره فاکتور">{toPersianDigits1(order.factorNumber)}</td>}
+                      {this.state.isAdmin && this.state.statuesId == 8 && <td data-label="تعداد پیامک ارسالی جهت پرداخت">{order.countSmsWaitingPay}</td>}
+
                       <td>
                         <div className="dropdown">
                           <button
@@ -245,24 +263,39 @@ let isDaily=statuesId==100;
                               </li>
                             )}
 
-                            {this.state.isAdmin ? (
+                            {this.state.isAdmin && (
                               <>
                                 <li>
-                                  <button
-                                    className="dropdown-item"
-                                    onClick={() => this.showModal(order, false)}> تغییر وضعیت </button>
+                                  <button className="dropdown-item"
+                                    onClick={() => this.showModal(order, false)}>
+                                    تغییر وضعیت
+                                  </button>
                                 </li>
-                                <li>
-                                  <button
-                                    className="dropdown-item"
-                                    onClick={() => this.setState({ selectedOrder: order, showFac: true })} >چاپ فاکتور </button>
-                                </li>
+
                                 <li>
                                   <button className="dropdown-item"
-                                    onClick={() => this.setState({ selectedOrder: order, showBjk: true })} >              چاپ بیجک
-                                  </button>    </li>
+                                    onClick={() => this.setState({ selectedOrder: order, showFac: true })}>
+                                    چاپ فاکتور
+                                  </button>
+                                </li>
+
+                                <li>
+                                  <button className="dropdown-item"
+                                    onClick={() => this.setState({ selectedOrder: order, showBjk: true })}>
+                                    چاپ بیجک
+                                  </button>
+                                </li>
+
+                                {order.statues == 8 && (
+                                  <li>
+                                    <button className="dropdown-item text-primary"
+                                      onClick={() => this.sendSms(order)}>
+                                      ارسال SMS
+                                    </button>
+                                  </li>
+                                )}
                               </>
-                            ) : null}
+                            )}
                             <li><hr className="dropdown-divider" /></li>
                             <li>
                               <button

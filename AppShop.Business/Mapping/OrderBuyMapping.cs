@@ -24,6 +24,7 @@ namespace AppShop.Business.Mapping
             builder.Property(p => p.GildPrice).IsRequired().HasDefaultValue(0);
             builder.Property(p => p.FinalPrice).IsRequired().HasDefaultValue(0);
             builder.Property(p => p.FactorNumber).IsRequired(false);
+            builder.Property(p => p.CountSmsWaitingPay).IsRequired(false);
 
             builder.HasOne(c => c.UserEntity).WithMany(c => c.OrderBuys).HasForeignKey(c => c.UserId).OnDelete(DeleteBehavior.NoAction); ;
             builder.HasOne(c => c.AddressEntity).WithMany(c => c.OrderBuys).HasForeignKey(c => c.AddressId);

@@ -79,7 +79,7 @@ namespace AppShop.Business.Service
 
             if (environment.IsProduction())
             {
-                _ = smsService.SendPatternAsync(userId, entity.TrackingCode, SmsType.Order);
+                _ = smsService.SendPatternAsync(entity, SmsType.Order);
                 _ = smsService.SendPatternMeAsync(entity.TrackingCode);
                 _ = SendEmailToUser(entity);
             }
@@ -111,6 +111,7 @@ namespace AppShop.Business.Service
 
         private void Validtion(InOrderBuy input)
         {
+            input.Items = input.Items.Where(x => x.Count > 0).ToList();
             if (input.Items == null)
             {
                 throw new PersianException("ایتمی برای ثبت سفارش وجود ندارد");
@@ -164,6 +165,24 @@ namespace AppShop.Business.Service
         {
             return ChangeShopStatuesAndGet(id, ShopStatues.Paid, paymentCode);
         }
+        public async Task<bool> SendSmsWaitingPay(Guid id)
+        {
+            var entity = db.OrderBuys.AsNoTracking().First(x => x.Id == id);
+
+            entity.CountSmsWaitingPay = (entity.CountSmsWaitingPay ?? 0) + 1;
+
+
+            var tag = true;// await smsService.SendPatternAsync(entity, SmsType.WaitingPay);
+            if (tag)
+            {
+                db.OrderBuys.Update(entity);
+                db.SaveChanges();
+            }
+            else
+                throw new PersianException("پیامک ارسال نشد");
+
+            return tag;
+        }
 
         private long ChangeShopStatuesAndGet(Guid id, ShopStatues shopStatues, string paymentCode = "", bool isAdmin = false)
         {
@@ -209,7 +228,7 @@ namespace AppShop.Business.Service
             if (shopStatues == ShopStatues.Paid)
                 if (environment.IsProduction())
                 {
-                    _ = smsService.SendPatternAsync(entity.UserId, entity.TrackingCode, SmsType.Pay);
+                    _ = smsService.SendPatternAsync(entity, SmsType.Pay);
                     _ = SendEmailToMe(entity.TrackingCode, entity.Id);
                 }
 
@@ -293,7 +312,7 @@ namespace AppShop.Business.Service
                     ProductName = g.Key.ProductName,
                     Count = g.Sum(x => x.Count)
                 })
-                .OrderBy(x => x.ProductName).ToList();
+                .OrderByDescending(x => x.Count).ToList();
 
             return result;
         }

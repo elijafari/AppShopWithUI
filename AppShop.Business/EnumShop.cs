@@ -36,6 +36,6 @@ namespace AppShop.Business
     {
         Order = 1,
         Pay = 2,
-        WaitPay = 3,
+        WaitingPay = 3,
     }
 }

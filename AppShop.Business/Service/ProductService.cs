@@ -239,7 +239,7 @@ namespace AppShop.Business.Service
             entity.PathImags = db.ProductImages.Where(x => x.ProductId == id).Select(x => x.PathImg).ToList();
             entity.IndexMain = entity.PathImags.IndexOf(entity.PathImg);
             return entity;
-        }
+        }          
         private string changeSlug(string slug)
         {
             switch (slug)
@@ -256,7 +256,15 @@ namespace AppShop.Business.Service
                 case "rysh-vatrprvf-hvldvry40shalh-20-mtr":
                     slug = "rysh-vatrprvf-hvldvry-40-shalh-20-mtr";
                     break;
-
+                case "mhafz-ykhchal":
+                    slug = "mhafz-ykhchal-ba-kabl-mtrmdl-pe767";
+                    break;
+                case "mhafz-ykhchal-ba-kabl-3mtry":
+                    slug = "mhafz-ykhchal-ba-kabl-mtry-mdl-pe981";
+                    break;
+                case "dvshakhh-khangy-sfyd-part5518":
+                    slug = "dvshakhh-brgh-art-dar-part-alktryk-pe5518";
+                    break;
             }
             return slug;
         }

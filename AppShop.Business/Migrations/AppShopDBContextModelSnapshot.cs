@@ -200,6 +200,9 @@ namespace AppShop.Business.Migrations
                     b.Property<int?>("AddressId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CountSmsWaitingPay")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DateDelivery")
                         .HasColumnType("datetime2");
 

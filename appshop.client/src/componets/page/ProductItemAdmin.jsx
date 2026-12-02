@@ -13,6 +13,9 @@ export class ProductItemAdmin extends React.Component {
   onEdit(e) {
     window.location.href = "/productFromHome/" + e.id;
   }
+    onView(e) {
+    window.location.href = "/productView/" + e.slug;
+  }
   render() {
     const product = this.props.data;
     return (

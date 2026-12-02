@@ -1,4 +1,5 @@
 ﻿
+using AppShop.Business.Entity;
 using AppShop.Business.IService;
 using AppShop.Business.Mapping;
 using RestSharp;
@@ -70,25 +71,34 @@ namespace AppShop.Business.Service
         }
 
 
-        public async Task<bool> SendPatternAsync(Guid userId, long trackingCode, SmsType smsType)
+        public async Task<bool> SendPatternAsync(OrderBuy entity, SmsType smsType)
         {
-            var user = _db.Users.FirstOrDefault(x => x.Id == userId);
+            var user = _db.Users.FirstOrDefault(x => x.Id == entity.UserId);
             if (user == null)
                 return false;
             if (string.IsNullOrEmpty(user.Phone))
                 return false;
 
-            var attributes = new Dictionary<string, string>
-            {
-                { "n", user.FullName },
-                { "c", trackingCode.ToString() }
-            };
+            string patternCode = string.Empty;
+            var attributes = new Dictionary<string, string>();
 
-            string patternCode = "gIPssPzUQa";
             switch (smsType)
             {
+                case SmsType.Order:
+                    patternCode = "gIPssPzUQa";
+                    attributes.Add("n", user.FullName);
+                    attributes.Add("c", entity.TrackingCode.ToString());
+                    break;
+
                 case SmsType.Pay:
                     patternCode = "n9zIngyAY7";
+                    attributes.Add("n", user.FullName);
+                    attributes.Add("c", entity.TrackingCode.ToString());
+                    break;
+
+                case SmsType.WaitingPay:
+                    patternCode = "IdHAj47h5o";
+                    attributes.Add("c", entity.TrackingCode.ToString());
                     break;
             }
             var request = new RestRequest("/ws/v1/sms/pattern", Method.Post);
@@ -102,7 +112,8 @@ namespace AppShop.Business.Service
             });
             return await SendRequest(request);
         }
-        public async Task<bool> SendPatternMeAsync(long trackingCode)
+
+       public async Task<bool> SendPatternMeAsync(long trackingCode)
         {
             var attributes = new Dictionary<string, string>
             {

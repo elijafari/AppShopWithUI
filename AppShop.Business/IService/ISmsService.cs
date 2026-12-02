@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AppShop.Business.Entity;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,7 +10,7 @@ namespace AppShop.Business.IService
     public interface ISmsService
     {
         Task<bool> SendAsync(Guid userId, SmsType smsType);
-        Task<bool> SendPatternAsync(Guid userId, long trackingCode, SmsType smsType);
+        Task<bool> SendPatternAsync(OrderBuy entity, SmsType smsType);
         Task<bool> SendPatternMeAsync(long trackingCode);
     }
 }

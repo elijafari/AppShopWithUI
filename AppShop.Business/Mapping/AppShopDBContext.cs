@@ -20,6 +20,7 @@ namespace AppShop.Business.Mapping
         public DbSet<Contact> Contacts { get; set; }
         public DbSet<ProductImage> ProductImages { get; set; }
         public DbSet<Visit> Visits { get; set; }
+    //    public DbSet<UserVerificationCode> userVerificationCodes { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder); 
@@ -36,6 +37,7 @@ namespace AppShop.Business.Mapping
             modelBuilder.ApplyConfiguration(new ContactMapping());
             modelBuilder.ApplyConfiguration(new ProductImageMapping());
             modelBuilder.ApplyConfiguration(new VisitMapping());
+        //    modelBuilder.ApplyConfiguration(new UserVerificationCodeMaping());
 
             modelBuilder.HasSequence<int>("TrackingCodeSeq", schema: "shared")
            .StartsAt(1001)  // شروع از 1000

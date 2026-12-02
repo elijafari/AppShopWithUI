@@ -22,6 +22,7 @@ namespace AppShop.Business.DataModel
         public double GildPrice { get; set; }
         public double FinalPrice { get; set; }
         public int? FactorNumber { get; set; }
+        public int? CountSmsWaitingPay { get; set; }
         public string SolorDateOrder => Utility.GetPersion(this.DateOrder);
         public string SolorDateDelivery => Utility.GetPersion(this.DateDelivery);
         public string StrStatues => this.Statues.GetEnumDescription();

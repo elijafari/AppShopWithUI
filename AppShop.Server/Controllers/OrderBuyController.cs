@@ -87,5 +87,9 @@ namespace AppShop.Server.Controllers
         public IActionResult GetById(InId input) => Response(() => service.GetById(input.Id));
         [HttpGet]
         public IActionResult GetDays() => Response(() => service.GetDays());
+        [Authorize]
+        [HttpPost]
+        public async  Task<IActionResult> SendSmsWaitingPay(InId input)=>await ResponseAsync(async () => await service.SendSmsWaitingPay(input.Id)) ;
+
     }
 }
