@@ -36,7 +36,7 @@ namespace AppShop.Business.Service
             entity.Id = Guid.NewGuid();
             entity.PayType = 2;
             entity.SendType = input.SendType;
-            entity.DateDelivery = DateTime.Now.AddDays(input.DateDelivery);
+            entity.DateDelivery = new DateTime();// DateTime.Now.AddDays(input.DateDelivery);
             entity.UserId = userId;
             entity.DateOrder = DateTime.Now;
             entity.Statues = ShopStatues.WaitPay;

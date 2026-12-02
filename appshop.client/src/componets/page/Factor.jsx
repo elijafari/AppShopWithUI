@@ -106,10 +106,10 @@ export function Factor(props) {
                                 {props.order?.solorDateOrder}
                             </div>
 
-                            <div>
+                            {/* <div>
                                 <strong>تاریخ تحویل:</strong>{" "}
                                 {props.order?.solorDateDelivery}
-                            </div>
+                            </div> */}
                         </div>
 
                            {/* لوگو */}

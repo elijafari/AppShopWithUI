@@ -205,7 +205,7 @@ export class Orders extends React.Component {
                     {this.state.isAdmin && <th>شماره همراه</th>}
                     <th>کد پیگیری</th>
                     <th>تاریخ سفارش</th>
-                    <th>تاریخ تحویل</th>
+                    {/* <th>تاریخ تحویل</th> */}
                     <th>مبلغ (تومان)</th>
                     {/* {this.state.isAdmin && <th>مالیات بر ارزش افزوده(تومان)</th>}
                     <th>مبلغ نهایی(تومان)</th> */}
@@ -226,7 +226,7 @@ export class Orders extends React.Component {
                       {this.state.isAdmin && <td data-label="شماره همراه">{toPersianDigits1(order.phone)}</td>}
                       <td data-label="کد پیگیری">{toPersianNumber(order.trackingCode)}</td>
                       <td data-label="تاریخ سفارش">{toPersianDigits1(order.solorDateOrder)}</td>
-                      <td data-label="تاریخ تحویل">{toPersianDigits1(order.solorDateDelivery)}</td>
+                      {/* <td data-label="تاریخ تحویل">{toPersianDigits1(order.solorDateDelivery)}</td> */}
                       <td data-label="مبلغ (تومان)">{order.totalPrice.toLocaleString("fa-IR")}</td>
                       {/* //    {this.state.isAdmin && <td data-label="مالیات بر ارزش افزوده (تومان)">{order.gildPrice.toLocaleString()}</td>}
                   //    <td data-label="مبلغ نهایی (تومان)">{order.finalPrice.toLocaleString()}</td> */}

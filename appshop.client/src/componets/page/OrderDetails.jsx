@@ -58,7 +58,7 @@ class OrderDetails extends React.Component {
                     <p>نام و نام خانوادگی: {order.fullName}</p>
                     <p>شماره همراه: {order.phone}</p>
                     <p>تاریخ سفارش: {order.solorDateOrder}</p>
-                    <p>تاریخ تحویل: {order.solorDateDelivery}</p>
+                    {/* <p>تاریخ تحویل: {order.solorDateDelivery}</p> */}
                     <p>وضعیت: {order.strStatues}</p>
                     <p>نوع پرداخت: {order.strPayType}</p>
                     <p>نوع ارسال: {order.strSendType}</p>

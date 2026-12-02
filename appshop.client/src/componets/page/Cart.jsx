@@ -141,10 +141,10 @@ export class Cart extends Component {
       return;
     }
 
-    if (this.state.dateDelivery == null) {
-      NotificationManager.error("تاریخ تحویل سفارش انتخاب نشده است", "خطا");
-      return;
-    }
+    // if (this.state.dateDelivery == null) {
+    //   NotificationManager.error("تاریخ تحویل سفارش انتخاب نشده است", "خطا");
+    //   return;
+    // }
     if (this.state.sendType == null) {
       NotificationManager.error("نوع ارسال انتخاب نشده است", "خطا");
       return;
@@ -176,7 +176,7 @@ export class Cart extends Component {
     if (this.validtionData()) {
       var data = {
         items: [],
-        dateDelivery: this.state.dateDelivery,
+      //  dateDelivery: this.state.dateDelivery,
         sendType: this.state.sendType
       };
       this.state.data.map((x, i) =>
@@ -315,15 +315,15 @@ export class Cart extends Component {
               </div>
             </div>
             <div className="card mb-1">
-              <p className="card-header">انتخاب تاریخ تحویل سفارش</p>
+              <p className="card-header">انتخاب نوع ارسال</p>
               <div className="row g-3 p-3">
-                <DropdownApp
+                {/* <DropdownApp
                   title="تاریخ دریافت سفارش"
                   className="col-md-4 col-sm-12"
                   context={this}
                   name="dateDelivery"
                   data={this.state.days}
-                />
+                /> */}
                 <DropdownApp
                   title="نوع ارسال"
                   className="col-md-3 col-sm-12"
@@ -340,13 +340,19 @@ export class Cart extends Component {
                 <div className="g-3 p-3">
                   <div className="alert alert-secondary py-3 px-3 d-flex align-items-start mt-2" role="alert" >
                     <div className="flex-grow-1 text-end">
+                      <strong>زمان تحویل</strong>
+                      <div>سفارش های تهران همان روز سفارش و سایر شهرها تا 3 روز کاری تحویل داده می شود.</div>
+                    </div>
+                  </div>
+                    <div className="alert alert-secondary py-3 px-3 d-flex align-items-start mt-2" role="alert" >
+                    <div className="flex-grow-1 text-end">
                       <strong>هزینه ارسال</strong>
                       <div>بر اساس روش انتخابی (تیپاکس، باربری یا پیک) محاسبه می شود و بر عهده مشتری است.</div>
                     </div>
                   </div>
                   <div className="row">
                     <button className="col-md-3 col-sm-12 btn btn-success"
-                      style={{ fontFamily: 'Vazirmatn' }}
+                      style={{ fontFamily: 'Vazirmatn', height:'37px' ,marginTop:'39px'}}
                       onClick={() => this.showModal()}>تاریخچه آدرس</button>
 
                     <DropdownApp
