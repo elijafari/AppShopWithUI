@@ -172,7 +172,7 @@ namespace AppShop.Business.Service
             entity.CountSmsWaitingPay = (entity.CountSmsWaitingPay ?? 0) + 1;
 
 
-            var tag = true;// await smsService.SendPatternAsync(entity, SmsType.WaitingPay);
+            var tag = await smsService.SendPatternAsync(entity, SmsType.WaitingPay);
             if (tag)
             {
                 db.OrderBuys.Update(entity);
