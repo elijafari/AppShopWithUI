@@ -33,7 +33,7 @@ namespace AppShop.Business.Service
                 throw new PersianException(Utility.GetMsgRequired("عکس"));
             }
             entity.PathImg = pathImgs[input.IndexMain];
-            entity.Slug = SlugHelper.GenerateSlug(entity.Name);
+            entity.Slug = SlugHelper.GenerateSlug(entity.Name)+ (db.Products.Count()+1).ToString();
             entity.CreatedDate = DateTime.Now;
             foreach (var item in pathImgs)
             {
@@ -73,7 +73,7 @@ namespace AppShop.Business.Service
             ValidtionData(entity);
             entity.PathImg = pathImgs[input.IndexMain];
 
-            entity.Slug = SlugHelper.GenerateSlug(entity.Name);
+           // entity.Slug = SlugHelper.GenerateSlug(entity.Name);
             entity.UpdatedDate = DateTime.Now;
             db.Products.Update(entity);
             db.SaveChanges();

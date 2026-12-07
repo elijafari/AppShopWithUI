@@ -97,6 +97,19 @@ export class Home extends Component {
   toggleMenu = () => {
     this.setState({ isOpen: !this.state.isOpen });
   };
+getStyleClass(index) {
+    const length = this.state.data.length;
+    const remain = length % 4;
+
+    if (remain === 0 || index < length - remain)
+        return "col-lg-3";
+debugger
+    switch (remain) {
+        case 3: return "col-lg-4";
+        case 2: return "col-lg-6";
+        case 1: return "col-lg-12";
+    }
+}
   render() {
     const { currentPage, pageCount, totalCount, data } = this.state;
 
@@ -247,10 +260,11 @@ export class Home extends Component {
               ))}
             </div>
             <div className="row" key={this.state.updateKey}>
-              {data.map((x) => (
+              {data.map((x,index) => (
                 <ProductItem
                   data={x}
                   key={x.id}
+                  className={this.getStyleClass(index)}
                   shopItem={(e1, e2) => this.shopItem(e1, e2)}
                 />
               ))}
