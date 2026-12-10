@@ -15,5 +15,6 @@ namespace AppShop.Business.IService
         bool Delete(int id);
         bool AddRange(); 
         List<Category> GetAll(bool tagAll);
+        Category GetById(int id);
     }
 }

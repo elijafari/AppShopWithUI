@@ -53,7 +53,7 @@ id={product.id}
 isActive={product.isActive} />
 
 
-        <div className={"col-md-3 col-sm-6 mb-4 "+this.props.className}>
+        <div className={"col-md-3 col-sm-12 mb-4 "+this.props.className}>
           <div
             className="card product-card h-100 d-flex flex-column justify-content-between text-center">
             {/* تصویر */}

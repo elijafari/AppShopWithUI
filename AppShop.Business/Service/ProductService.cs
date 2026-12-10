@@ -33,7 +33,7 @@ namespace AppShop.Business.Service
                 throw new PersianException(Utility.GetMsgRequired("عکس"));
             }
             entity.PathImg = pathImgs[input.IndexMain];
-            entity.Slug = SlugHelper.GenerateSlug(entity.Name)+ (db.Products.Count()+1).ToString();
+            entity.Slug = SlugHelper.GenerateSlug(entity.Name) + "-" + entity.Code;
             entity.CreatedDate = DateTime.Now;
             foreach (var item in pathImgs)
             {
@@ -73,7 +73,7 @@ namespace AppShop.Business.Service
             ValidtionData(entity);
             entity.PathImg = pathImgs[input.IndexMain];
 
-           // entity.Slug = SlugHelper.GenerateSlug(entity.Name);
+            entity.Slug = old.Slug;
             entity.UpdatedDate = DateTime.Now;
             db.Products.Update(entity);
             db.SaveChanges();
@@ -145,7 +145,7 @@ namespace AppShop.Business.Service
                 AddVisit("Home");
             var result = new DataView(param.Take, param.PageNumber);
 
-            var query = from p in db.Products select p;
+            var query = db.Products.Select(p => p);
 
             if (param != null)
                 if (param.Filter != null)
@@ -169,7 +169,8 @@ namespace AppShop.Business.Service
                 query = query.OrderBy(x => x.Code);
 
             result.Data = query.Skip(result.StartRow).Take(param.Take).Cast<object>().ToList();
-            result.TotalCount = query.Count();
+
+           result.TotalCount = query.Count();
 
 
             return result;

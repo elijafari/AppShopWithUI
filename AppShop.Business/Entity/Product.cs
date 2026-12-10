@@ -25,7 +25,7 @@ namespace AppShop.Business.Entity
         public string? Description2 { get; set; }
 
         [NotMapped]
-        public string CategoryName{ get; set; }
+        public string CategoryName{ get; set; }       
         public List<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
         [NotMapped ]
         public List<string> PathImags { get; set; }= new List<string>();

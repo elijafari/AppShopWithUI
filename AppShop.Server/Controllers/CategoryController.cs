@@ -32,5 +32,7 @@ namespace AppShop.Server.Controllers
         public IActionResult GetAll() => Response(() => service.GetAll(false));
         [HttpGet]
         public IActionResult GetAllForSearch() => Response(() => service.GetAll(true));
+        [HttpPost]
+        public IActionResult GetById(InRecord input) => Response(() => service.GetById(int.Parse(input.Id)));
     }
 }

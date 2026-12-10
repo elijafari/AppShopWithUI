@@ -1,11 +1,8 @@
 import React, { Component } from "react";
 import { ProductItem } from "../page/ProductItem";
-import { Pageing } from "../tools/Pageing";
 import "../../../node_modules/bootstrap/dist/css/bootstrap.min.css";
 
 import { Loading } from "../tools/Loading";
-import { TextBox } from "../tools/TextBox";
-import { DropdownApp } from "../tools/DropdownApp";
 import { FaSearch } from "react-icons/fa";
 import api from "../tools/axiosConfig";
 import { Helmet } from "react-helmet";
@@ -13,7 +10,6 @@ import { ProductTorop } from "./ProductTorop";
 export class Home extends Component {
   constructor(props) {
     super(props);
-    debugger
     this.state = {
       data: [],
       cat: [],
@@ -34,8 +30,6 @@ export class Home extends Component {
   }
 
   componentDidMount() {
-    const params = new URLSearchParams(window.location.search);
-    //const page = parseInt(params.get("page")) || 1;
     const page = 1;
     this.loadCategory();
     this.loadDate(page);
@@ -269,14 +263,6 @@ debugger
                 />
               ))}
             </div>
-            <br />
-            {/* <Pageing
-              updateKey={this.state.updateKey}
-              currentPage={currentPage}
-              pageCount={pageCount}
-              totalCount={totalCount}
-              onChangePage={(e) => this.loadDate(e)}
-            /> */}
           </>
         )
         }

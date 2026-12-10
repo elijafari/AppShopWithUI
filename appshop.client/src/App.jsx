@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.rtl.min.css';
 import { Menu } from './componets/tools/Menu';
 import { Home } from './componets/page/Home';
+import { Home1 } from './componets/page/Home1';
 import { HomeAdmin } from './componets/page/HomeAdmin';
 import { Product } from './componets/page/Product';
 import { Login } from './componets/page/login';
@@ -24,6 +25,7 @@ import {MarketPrices} from './componets/page/MarketPrices';
 import {ReportProduct} from './componets/page/ReportProduct';
 import {ReportProvince} from './componets/page/ReportProvince';
 import {CategoryList} from './componets/page/CategoryList';
+import {ProductCategory} from './componets/page/ProductCategory';
 
 export default class App extends Component {
   constructor(props) {
@@ -35,8 +37,8 @@ export default class App extends Component {
         <BrowserRouter>
           <Routes>
               <Route element={<Menu />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/home" element={<Home />} />
+              <Route path="/" element={<Home1 />} />
+              <Route path="/home" element={<Home1 />} />
               <Route path="/homeAdmin" element={<HomeAdmin />} />
               <Route path="/category/:categoryId" element={<Home />} />
               <Route path="/cart" element={<Cart />} />
@@ -71,6 +73,7 @@ export default class App extends Component {
               <Route path="/reportProduct" element={< ReportProduct/>}/>
               <Route path="/reportProvince" element={< ReportProvince/>}/>
               <Route path="/categoryList" element={< CategoryList/>}/>
+              <Route path="/ProductCategory/:id" element={< ProductCategory/>}/>
             </Route>
           </Routes>
 

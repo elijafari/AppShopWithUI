@@ -74,10 +74,11 @@ namespace AppShop.Business.Service
         }
         public List<Category> GetAll(bool tagAll)
         {
-          var list= db.Categories.OrderBy(c => c.Name).ToList();
-            if(tagAll) 
-                list.Insert(0,new Category() { Id=0, Name="همه کالا ها"});
+            var list = db.Categories.OrderBy(c => c.Name).ToList();
+            if (tagAll)
+                list.Insert(0, new Category() { Id = 0, Name = "همه کالا ها" });
             return list;
         }
+        public Category GetById(int id)=>db.Categories.First(c => c.Id==id);
     }
 }
